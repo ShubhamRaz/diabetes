@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction Analyzer</title>
+    <meta name="description" content="A premium AI-powered tool to predict diabetes risk based on health metrics.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <header class="app-header">
+            <h1>Health AI Predictor</h1>
+            <p>Analyze your health metrics to assess diabetes risk</p>
+        </header>
+
+        <main class="card glass-panel">
+            {% if error %}
+                <div class="alert alert-error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            {% if result %}
+                <div class="result-container result-{{ result_class }}">
+                    <h2>Analysis Complete</h2>
+                    <p class="result-text">{{ result }}</p>
+                    <a href="/" class="btn btn-secondary">Analyze Another Patient</a>
+                </div>
+            {% else %}
+                <form action="/predict" method="POST" class="prediction-form" id="predictionForm">
+                    <div class="form-group">
+                        <label for="age">Age (Years)</label>
+                        <input type="number" id="age" name="age" required placeholder="e.g. 45" min="1" max="120">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="glucose">Stabilized Glucose (mg/dL)</label>
+                        <input type="number" id="glucose" name="glucose" required placeholder="e.g. 105" min="50" max="400" step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chol">Cholesterol (mg/dL)</label>
+                        <input type="number" id="chol" name="chol" required placeholder="e.g. 200" min="50" max="500" step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight">Weight (lbs)</label>
+                        <input type="number" id="weight" name="weight" required placeholder="e.g. 180" min="50" max="500" step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="waist">Waist Circumference (inches)</label>
+                        <input type="number" id="waist" name="waist" required placeholder="e.g. 36" min="20" max="80" step="0.1">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span class="btn-text">Predict Risk</span>
+                    </button>
+                </form>
+            {% endif %}
+        </main>
+
+        <footer class="app-footer">
+            <p>Disclaimer: This is a simplified machine learning model for educational purposes. It does not replace professional medical advice.</p>
+        </footer>
+    </div>
+</body>
+</html>
